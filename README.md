@@ -56,15 +56,6 @@ scripts/              atalho da área de trabalho (iniciar.sh, criar-atalho.sh) 
 DESIGN.md             sistema de design
 ```
 
-## Marca
-
-A marca DONELY nasceu de um retrabalho do logo do Donko. Logos, ícones e especificação estão em `brand/` (veja `brand/BRAND.md`); o logo original do Donko fica em `brand/legado-donko/`. Para gerar SVG e PNG de novo, na raiz:
-
-```bash
-npm install
-npm run marca
-```
-
 ## Créditos
 
 O DONELY começou como um fork do **[Donko](https://github.com/HigorLoren/donko)**, o kanban open source criado por **Higor Lorenzon** ([@HigorLoren](https://github.com/HigorLoren)). O app foi reescrito do zero, mas a ideia, a referência de interface e o logo que deu origem à marca DONELY vêm do Donko. Obrigado, Higor.
