@@ -7,7 +7,7 @@ import { Modal } from './Modal';
 
 interface Props { tarefa: Tarefa; config: Config; hoje: string; acoes: Acoes; onFechar: () => void }
 
-/** Card rápido aberto: título e descrição à esquerda; propriedades, checklist (no meio da coluna) e excluir à direita. Concluído fica só de leitura, como no Projeto. */
+/** Card rápido aberto: título, descrição e checklist à esquerda; propriedades à direita; excluir no rodapé. Concluído fica só de leitura, como no Projeto. */
 export function ModalTarefaRapida({ tarefa: t, config, hoje, acoes, onFechar }: Props) {
   // título e descrição são salvos ao sair do campo, para não gravar a cada tecla
   const [titulo, setTitulo] = useState(t.titulo);
@@ -38,6 +38,7 @@ export function ModalTarefaRapida({ tarefa: t, config, hoje, acoes, onFechar }: 
   return (
     <Modal grande titulo="Card rápido" onFechar={onFechar} rodape={
       <>
+        <button type="button" className={`btn perigo contorno pequeno rodape-excluir ${confirmarExclusao ? 'confirmando' : ''}`} onClick={excluir}><Icone nome="lixeira" tamanho={14} />{confirmarExclusao ? 'Confirmar exclusão' : 'Excluir card'}</button>
         {t.status === 'a_fazer' && <button type="button" className="btn principal pequeno" onClick={() => acoes.mover(t.id, 'fazendo')}><Icone nome="play" tamanho={14} />Iniciar</button>}
         {t.status === 'fazendo' && <button type="button" className="btn texto pequeno" onClick={() => acoes.mover(t.id, 'a_fazer')}>Voltar para A fazer</button>}
         {/* concluir só pelo botão do card fechado: aqui, sair não finaliza a tarefa */}
@@ -57,6 +58,15 @@ export function ModalTarefaRapida({ tarefa: t, config, hoje, acoes, onFechar }: 
             <label className="sr" htmlFor="rt-descricao">Descrição</label>
             <textarea id="rt-descricao" className="card-briefing" value={descricao} readOnly={leitura} onChange={(e) => setDescricao(e.target.value)}
               onBlur={() => { if (descricao !== t.notas) acoes.atualizar(t.id, { notas: descricao }); }} placeholder={leitura ? '' : 'Do que se trata'} />
+          </section>
+
+          <section className="passo-corpo">
+            <h3 className="passo-titulo">Checklist {t.checklist.length > 0 && <span className="contagem">{feitos}/{t.checklist.length}</span>}</h3>
+            <Checklist itens={t.checklist} somenteLeitura={leitura}
+              onAdicionar={(texto) => acoes.adicionarItem(t.id, texto)}
+              onEditar={(item, texto) => acoes.editarItem(t.id, item, texto)}
+              onMarcar={(item, feito) => acoes.marcarItem(t.id, item, feito)}
+              onRemover={(item) => acoes.removerItem(t.id, item)} />
           </section>
         </div>
 
@@ -89,21 +99,6 @@ export function ModalTarefaRapida({ tarefa: t, config, hoje, acoes, onFechar }: 
               </div>
             </li>
           </ul>
-
-          <section className="lado-checklist">
-            <h3 className="passo-titulo">Checklist {t.checklist.length > 0 && <span className="contagem">{feitos}/{t.checklist.length}</span>}</h3>
-            <Checklist itens={t.checklist} somenteLeitura={leitura}
-              onAdicionar={(texto) => acoes.adicionarItem(t.id, texto)}
-              onEditar={(item, texto) => acoes.editarItem(t.id, item, texto)}
-              onMarcar={(item, feito) => acoes.marcarItem(t.id, item, feito)}
-              onRemover={(item) => acoes.removerItem(t.id, item)} />
-          </section>
-
-          <div className="lado-rodape">
-            <button type="button" className={`excluir ${confirmarExclusao ? 'confirmando' : ''}`} onClick={excluir}>
-              {confirmarExclusao ? 'Clique de novo para confirmar a exclusão' : 'Excluir card'}
-            </button>
-          </div>
         </aside>
       </div>
     </Modal>

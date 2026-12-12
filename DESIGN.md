@@ -227,7 +227,7 @@ A forma assinatura é a **aba de pasta suspensa**: canto superior arredondado de
 - **Padrão:** fundo na camada de 5%, hover na de 8%, e encolhe para 96% ao pressionar.
 - **Contorno:** fundo transparente com contorno de 1px na cor de ação. É o estilo das ações da linha.
 - **Texto:** só a cor de ação, para ações de cabeçalho de janela ("Fechar", "Salvar", "Cancelar").
-- **Perigo:** vermelho de erro. Ações destrutivas pedem um segundo clique ("Confirmar limpeza", "Clique de novo para confirmar a exclusão").
+- **Perigo:** vermelho de erro. Ações destrutivas pedem um segundo clique ("Confirmar limpeza", "Confirmar exclusão").
 
 ### Ações da linha
 Um só padrão em todas as abas: Iniciar, Concluir e Arquivar. Têm a largura da coluna, ícone de 13px e texto curto. Em repouso ficam neutras (texto secundário, contorno na tinta a 45%); a linha sob o mouse ou com foco as pinta de verde. Enquanto a ação roda, o botão fica desativado.

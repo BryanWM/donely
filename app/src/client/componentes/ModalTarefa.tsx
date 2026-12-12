@@ -240,8 +240,8 @@ export function ModalTarefa({ tarefa: t, config, clientes, hoje, acoes, onFechar
               <ol className="historico">{[...t.eventos].reverse().map((ev, i) => <li key={i}><span>{dataHora(ev.em)}</span>{ev.texto}</li>)}</ol>
             </details>
             {/* iniciou por engano: devolve sem precisar concluir */}
-            {t.status === 'fazendo' && <button type="button" className="excluir voltar" onClick={() => acoes.mover(t.id, 'a_fazer')}>Voltar para A fazer</button>}
-            <button type="button" className={`excluir ${confirmarExclusao ? 'confirmando' : ''}`} onClick={excluir}>{confirmarExclusao ? 'Clique de novo para confirmar a exclusão' : 'Excluir tarefa'}</button>
+            {t.status === 'fazendo' && <button type="button" className="voltar" onClick={() => acoes.mover(t.id, 'a_fazer')}>Voltar para A fazer</button>}
+            <button type="button" className={`btn perigo contorno pequeno ${confirmarExclusao ? 'confirmando' : ''}`} onClick={excluir}><Icone nome="lixeira" tamanho={14} />{confirmarExclusao ? 'Confirmar exclusão' : 'Excluir tarefa'}</button>
           </div>
         </aside>
       </div>

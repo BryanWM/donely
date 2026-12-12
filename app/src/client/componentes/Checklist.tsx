@@ -50,9 +50,9 @@ export function Checklist({ itens, somenteLeitura, onAdicionar, onEditar, onMarc
           <li key={i.id} className={`checklist-item ${i.feito ? 'feito' : ''}`}>
             <input type="checkbox" checked={i.feito} disabled={somenteLeitura} onChange={(e) => onMarcar(i.id, e.target.checked)} aria-label={`Feito: ${i.texto}`} />
             {/* o texto é salvo ao sair do campo ou com Enter; vazio volta ao que era */}
-            <input className="checklist-texto" aria-label="Texto do item" defaultValue={i.texto} key={i.texto} readOnly={somenteLeitura}
-              onBlur={(e) => { const v = e.target.value.trim(); if (!v) e.target.value = i.texto; else if (v !== i.texto) onEditar(i.id, v); }}
-              onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+            <textarea className="checklist-texto" rows={1} aria-label="Texto do item" defaultValue={i.texto} key={i.texto} readOnly={somenteLeitura}
+              onBlur={(e) => { const v = linhasDoTexto(e.target.value).join(' '); if (!v) e.target.value = i.texto; else if (v !== i.texto) onEditar(i.id, v); }}
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }} />
             {!somenteLeitura && <button type="button" className="btn icone-so" onClick={() => onRemover(i.id)} aria-label={`Remover ${i.texto}`}><Icone nome="x" tamanho={14} /></button>}
           </li>
         ))}
