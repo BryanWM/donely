@@ -23,15 +23,24 @@ const repo = new Repositorio(abrirBanco(BANCO));
 const app = new Hono();
 // Aberto pelo atalho, o servidor sabe o grupo de processos do app inteiro (servidor e interface) e pode encerrá-lo.
 const grupo = Number(process.env.DONELY_PGID);
-const desligar = grupo > 0 ? () => { try { process.kill(-grupo, 'SIGTERM'); } catch { process.exit(0); } } : undefined;
-// No WSL, o botão "Criar atalho" das Configurações roda o mesmo script de scripts/criar-atalho.sh.
-const criarAtalho = process.env.WSL_DISTRO_NAME ? () => new Promise<string>((ok, falha) => {
-  execFile('bash', [join(RAIZ_APP, '../scripts/criar-atalho.sh')], { timeout: 60_000 }, (erro, saida, avisos) => {
+// No Windows sem WSL não há grupo de processos: o atalho roda npm start, um servidor só, e encerrar a si mesmo basta.
+const desligar = grupo > 0 ? () => {
+  if (process.platform === 'win32') process.exit(0);
+  try { process.kill(-grupo, 'SIGTERM'); } catch { process.exit(0); }
+} : undefined;
+// O botão "Criar atalho" das Configurações roda o script do sistema: .ps1 no Windows, .sh no Linux e no WSL.
+const script = (nome: string) => join(RAIZ_APP, '../scripts', nome);
+const comandoAtalho: [string, string[]] | undefined =
+  process.platform === 'win32' ? ['powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script('criar-atalho.ps1')]]
+  : process.platform === 'linux' ? ['bash', [script('criar-atalho.sh')]]
+  : undefined;
+const criarAtalho = comandoAtalho && (() => new Promise<string>((ok, falha) => {
+  execFile(...comandoAtalho, { timeout: 60_000, windowsHide: true }, (erro, saida, avisos) => {
     const ultima = (texto: string) => texto.trim().split('\n').pop() ?? '';
     if (erro) falha(new Error(ultima(avisos) || 'Não foi possível criar o atalho.'));
     else ok(ultima(saida).replace(/^Atalho criado: /, ''));
   });
-}) : undefined;
+}));
 // Atualizações: confere a main do GitHub ao iniciar e depois a cada hora. Se a rede ainda não estiver pronta
 // (comum logo ao abrir pelo atalho), tenta de novo em 1 e em 2 minutos. O resultado também sai no terminal.
 let infoVersao: InfoVersao = { atual: versaoInstalada(RAIZ_APP), desatualizada: false };

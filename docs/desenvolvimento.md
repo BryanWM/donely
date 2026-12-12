@@ -49,7 +49,7 @@ Tudo é opcional. Copie `app/.env.example` para `app/.env`:
 |---|---|---|
 | `PORT` | `3333` | Porta do servidor. |
 | `DONELY_DB` | `app/dados/donely.db` | Arquivo do banco. Útil para testar com uma cópia. |
-| `DONELY_PGID` | — | Definida pelo `scripts/iniciar.sh` (o atalho): o grupo de processos do app. Com ela, a rota `/desligar` e o botão Desligar passam a existir. Não defina à mão. |
+| `DONELY_PGID` | — | Definida pelo atalho (`scripts/iniciar.sh` ou `iniciar.ps1`): o grupo de processos do app (no Windows, só liga o botão). Com ela, a rota `/desligar` e o botão Desligar passam a existir. Não defina à mão. |
 
 Para testar sem mexer nos seus dados, suba um servidor com um banco à parte:
 

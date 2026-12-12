@@ -9,7 +9,7 @@ import { Modal } from './Modal';
 export type AbaConfig = 'tarefas' | 'aparencia' | 'clientes' | 'tipos' | 'atalho' | 'dicas';
 
 interface Props {
-  config: Config; clientes: Cliente[]; acoes: Acoes; onFechar: () => void; /** No WSL: mostra a seção "Atalho" com "Criar atalho na área de trabalho". */ atalho: boolean;
+  config: Config; clientes: Cliente[]; acoes: Acoes; onFechar: () => void; /** No Windows e no Linux: mostra a seção "Atalho" com "Criar atalho na área de trabalho". */ atalho: boolean;
   /** Seção que abre primeiro (a dica do dia abre em Dicas). */
   abaInicial?: AbaConfig;
 }
@@ -145,7 +145,7 @@ export function Configuracoes({ config, clientes, acoes, onFechar, atalho, abaIn
               </li>
             </ul>
             <p className={`grupo-nota ${resultadoAtalho?.erro ? 'erro-campo' : ''}`} role="status">
-              {resultadoAtalho?.texto ?? 'Coloca o ícone do DONELY na área de trabalho do Windows. Ele abre o app e o navegador, e o app ganha o botão Desligar.'}
+              {resultadoAtalho?.texto ?? 'Coloca o ícone do DONELY na área de trabalho. Ele abre o app e o navegador, e o app ganha o botão Desligar.'}
             </p>
           </section>
         );

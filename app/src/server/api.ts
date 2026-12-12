@@ -38,7 +38,7 @@ const LOCAL = new Set(['127.0.0.1', 'localhost', '[::1]']);
 
 /**
  * `sistema` traz o que depende de onde o app roda: `desligar` só quando aberto pelo atalho (scripts/iniciar.sh),
- * `criarAtalho` só no WSL (cria o ícone na área de trabalho do Windows e devolve onde ficou).
+ * `criarAtalho` no Windows, no WSL e no Linux (cria o ícone na área de trabalho e devolve onde ficou).
  */
 export interface Sistema { desligar?: () => void; criarAtalho?: () => Promise<string>; versao?: () => Promise<InfoVersao> }
 export function criarApi(repo: Repositorio, { desligar, criarAtalho, versao }: Sistema = {}) {
@@ -74,7 +74,7 @@ export function criarApi(repo: Repositorio, { desligar, criarAtalho, versao }: S
     return c.body(null, 204);
   });
   api.post('/atalho', async (c) => {
-    if (!criarAtalho) return c.json({ erro: 'O atalho só pode ser criado quando o DONELY roda no WSL, no Windows.' }, 404);
+    if (!criarAtalho) return c.json({ erro: 'O atalho só pode ser criado no Windows e no Linux.' }, 404);
     try { return c.json({ caminho: await criarAtalho() }); }
     catch (e) { return c.json({ erro: e instanceof Error ? e.message : 'Não foi possível criar o atalho.' }, 500); }
   });

@@ -271,7 +271,7 @@ describe('desligar', () => {
 });
 
 describe('atalho na área de trabalho', () => {
-  it('fora do WSL não existe; no WSL cria e devolve onde ficou, e um erro chega com a mensagem', async () => {
+  it('sem suporte do sistema não existe; com suporte cria e devolve onde ficou, e um erro chega com a mensagem', async () => {
     expect((await (await pedir('GET', '/estado')).json()).atalho).toBe(false);
     expect((await pedir('POST', '/atalho')).status).toBe(404);
 
