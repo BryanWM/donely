@@ -20,6 +20,8 @@ export function Prioridade({ valor }: { valor: Tarefa['prioridade'] }) {
 
 interface Props {
   tarefa: Tarefa;
+  /** Bloco empilhado numa coluna do kanban, em vez de linha da lista. */
+  kanban: boolean;
   hoje: string;
   arquivarAposDias: number;
   onAbrir: () => void;
@@ -29,7 +31,7 @@ interface Props {
 }
 
 /** Uma tarefa como linha da lista. As colunas seguem o cabeçalho em Quadro (.lista-cab). Excluir fica dentro do card. */
-export function Cartao({ tarefa: t, hoje, arquivarAposDias, onAbrir, onIniciar, onConcluir, onArquivar }: Props) {
+export function Cartao({ tarefa: t, kanban, hoje, arquivarAposDias, onAbrir, onIniciar, onConcluir, onArquivar }: Props) {
   const [ocupado, setOcupado] = useState(false);
   const linha = useRef<HTMLElement>(null);
   // Uma ação por vez: o botão trava até a resposta (clique duplo não move nem conclui duas vezes).
@@ -46,6 +48,9 @@ export function Cartao({ tarefa: t, hoje, arquivarAposDias, onAbrir, onIniciar, 
   const feitos = t.checklist.filter((i) => i.feito).length;
   const concluida = t.status === 'concluido';
   const faltam = concluida ? diasParaArquivar(t, arquivarAposDias, hoje) : 0;
+  // no kanban não há o cabeçalho "Vai para o histórico": o texto diz por si
+  const quando = faltam === 1 ? 'Amanhã' : `Em ${faltam} dias`;
+  const prazoHistorico = <span className="data-prazo">{kanban ? `Histórico ${quando.toLowerCase()}` : quando}</span>;
   const vazio = <span className="sem-valor">—</span>;
   // A faixa à esquerda marca o que pede atenção: atraso vale mais que prioridade.
   const destaque = concluida ? 'cartao-feito' : situacaoPrazo(t, hoje)?.tipo === 'atrasada' ? 'cartao-atrasada' : `cartao-${t.prioridade}`;
@@ -64,9 +69,9 @@ export function Cartao({ tarefa: t, hoje, arquivarAposDias, onAbrir, onIniciar, 
   // Card rápido: título, e só o que foi preenchido (descrição, prazo, prioridade, checklist).
   // Mesmas colunas do Projeto (ver .lista-cartoes): Cliente e Tipo ficam vazios, sem traço.
   if (t.modelo === 'rapido') {
-    const prazo = concluida ? <span className="data-prazo">{faltam === 1 ? 'Amanhã' : `Em ${faltam} dias`}</span> : <SeloPrazo tarefa={t} hoje={hoje} />;
+    const prazo = concluida ? prazoHistorico : <SeloPrazo tarefa={t} hoje={hoje} />;
     return (
-      <article ref={linha} className={`cartao cartao-rapido ${destaque}`}>
+      <article ref={linha} className={`cartao cartao-rapido ${destaque} ${kanban ? 'cartao-kanban' : ''}`}>
         <button type="button" className="cartao-abrir" onClick={onAbrir} aria-label={`Abrir ${t.titulo}`} />
         <span className="cel"><span className="rapido-texto"><h3 title={t.titulo}>{t.titulo}</h3>{t.notas && <p className="rapido-descricao">{t.notas}</p>}</span></span>
         <span className="cel cel-cliente" />
@@ -80,13 +85,13 @@ export function Cartao({ tarefa: t, hoje, arquivarAposDias, onAbrir, onIniciar, 
   }
 
   return (
-    <article ref={linha} className={`cartao ${destaque}`}>
+    <article ref={linha} className={`cartao ${destaque} ${kanban ? 'cartao-kanban' : ''}`}>
       <button type="button" className="cartao-abrir" onClick={onAbrir} aria-label={`Abrir ${t.titulo}`} />
       <span className="cel"><h3 title={t.titulo}>{t.titulo}</h3></span>
       <span className="cel cel-cliente">{t.cliente ? <span className="texto-corte" title={t.cliente}>{t.cliente}</span> : vazio}</span>
       <span className="cel cel-tipo">{t.tipo ? <span className="chip">{t.tipo}</span> : vazio}</span>
       <span className="cel"><Prioridade valor={t.prioridade} /></span>
-      <span className="cel">{concluida ? <span className="data-prazo">{faltam === 1 ? 'Amanhã' : `Em ${faltam} dias`}</span> : (situacaoPrazo(t, hoje) ? <SeloPrazo tarefa={t} hoje={hoje} /> : vazio)}</span>
+      <span className="cel">{concluida ? prazoHistorico : (situacaoPrazo(t, hoje) ? <SeloPrazo tarefa={t} hoje={hoje} /> : vazio)}</span>
       <span className="cel cel-itens">
         {t.checklist.length > 0 && <span><Icone nome="lista" tamanho={14} />{feitos}/{t.checklist.length}</span>}
         {!t.checklist.length && vazio}

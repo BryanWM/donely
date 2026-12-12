@@ -242,6 +242,9 @@ Um só padrão em todas as abas: Iniciar, Concluir e Arquivar. Têm a largura da
 - **Faixa à esquerda:** 3px na cor do que pede atenção (atraso vale mais que prioridade); some nas concluídas, que ficam com o título riscado.
 - **Clique:** a linha inteira abre o card; só a célula de ações tem clique próprio.
 
+### Kanban
+Alternativa às pastas, escolhida no controle segmentado da barra de filtros. Três colunas iguais na camada afundada (12px de raio, 16px entre elas), cada uma com rolagem própria. O card é a linha de tarefa empilhada: título inteiro em cima, só os dados preenchidos e a ação embaixo. Não há arrastar.
+
 ### Campos
 - **Estilo:** sem borda, fundo na camada de 5%, cantos de 10px.
 - **Hover:** fundo na camada de 8% e contorno verde fino (cor de ação a 35%). Vale para todo campo de texto, data e seleção, inclusive os transparentes. Campos só de leitura e desativados não reagem.

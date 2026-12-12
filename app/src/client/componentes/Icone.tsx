@@ -20,6 +20,8 @@ const PATHS = {
   pausa: 'M9 5v14M15 5v14',
   anterior: 'm15 18-6-6 6-6',
   proximo: 'm9 18 6-6-6-6',
+  pasta: 'M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  kanban: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z',
   desligar: 'M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0',
 } as const;
 
