@@ -18,9 +18,18 @@ Abaixo ficam as abas, em forma de pasta:
 
 As setas do teclado, `Home` e `End` trocam de aba.
 
+### Pastas ou Kanban
+
+O seletor ao lado de **Novo card** alterna a visualização dos cards:
+
+- **Pastas** (padrão): uma etapa por vez, em lista.
+- **Kanban:** A fazer, Fazendo e Concluído lado a lado, numa aba só, **Quadro**. Cada coluna rola sozinha, e os filtros valem para as três.
+
+As ações e a ordem dos cards são as mesmas nas duas. A escolha fica guardada no navegador.
+
 ## O fluxo de uma tarefa
 
-A tarefa só muda de pasta pelo botão da linha. Não há arrastar nem mover à mão: assim o quadro mostra o que de fato aconteceu.
+A tarefa só muda de pasta (ou de coluna, no Kanban) pelo botão dela. Não há arrastar nem mover à mão: assim o quadro mostra o que de fato aconteceu.
 
 1. **Iniciar** leva de A fazer para Fazendo.
 2. **Concluir** leva de Fazendo para Concluído.

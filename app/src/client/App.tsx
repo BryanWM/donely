@@ -6,7 +6,6 @@ import { api, type Estado } from './api';
 import { Caderno, type SecaoCaderno } from './componentes/Caderno';
 import { Comemoracao } from './componentes/Comemoracao';
 import { definirDicaDiaria, dicaDiariaLigada } from './dicas';
-import { pulsarContagem } from './voo';
 import { CapturaRapida } from './componentes/CapturaRapida';
 import { Configuracoes, type AbaConfig } from './componentes/Configuracoes';
 import { Historico } from './componentes/Historico';
@@ -18,29 +17,20 @@ import { ModalNovaRapida } from './componentes/ModalNovaRapida';
 import { ModalTarefaRapida } from './componentes/ModalTarefaRapida';
 import { EscolhaCard } from './componentes/EscolhaCard';
 import { ModalTarefa } from './componentes/ModalTarefa';
-import { Quadro } from './componentes/Quadro';
+import { Contagem, Quadro } from './componentes/Quadro';
 
 interface Aviso { id: number; texto: string; erro?: boolean; acao?: { rotulo: string; fn: () => void }; acaoSecundaria?: { rotulo: string; fn: () => void } }
 const mensagem = (e: unknown) => (e instanceof Error ? e.message : 'Sem resposta do servidor. Confira se o DONELY está rodando e tente de novo.');
 type Vista = Status | 'demandas' | 'historico';
-const ABAS: Vista[] = [...COLUNAS.map((c) => c.id), 'demandas', 'historico'];
+/** No kanban, as três pastas do fluxo viram uma aba só: Quadro. */
+type Aba = Vista | 'quadro';
+const CHAVE_KANBAN = 'donely-kanban';
+const kanbanLigado = () => { try { return localStorage.getItem(CHAVE_KANBAN) === '1'; } catch { return false; } };
 
 /** Cronômetro do topo: só ele relê o relógio a cada segundo (no App, a lista inteira renderizava junto). */
 function TempoCorrendo({ demanda }: { demanda: Demanda }) {
   const agora = useAgora(true);
   return <span className="numero">{formatarDuracao(tempoDemanda(demanda, agora), true)}</span>;
-}
-
-/** Contador da aba: quando muda, dá um pulso verde, mostrando para onde a tarefa foi (não pulsa ao abrir o app). */
-function Contagem({ n }: { n: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const antes = useRef(n);
-  useEffect(() => {
-    // com uma tarefa voando para esta aba, o pulso fica para a chegada (voo.ts)
-    if (antes.current !== n && !ref.current?.closest('[data-chegando]') && !matchMedia('(prefers-reduced-motion: reduce)').matches) pulsarContagem(ref.current);
-    antes.current = n;
-  }, [n]);
-  return <span ref={ref} className="contagem">{n}</span>;
 }
 
 type Terminal = 'wsl' | 'linux' | 'macos' | 'cmd' | 'powershell';
@@ -110,6 +100,15 @@ export function App() {
   const [estado, setEstado] = useState<Estado | null>(null);
   const [erroCarga, setErroCarga] = useState('');
   const [vista, setVista] = useState<Vista>('a_fazer');
+  // Pastas ou kanban: preferência deste navegador, como a dica do dia.
+  const [kanban, setKanban] = useState(kanbanLigado);
+  const trocarKanban = (ligado: boolean) => {
+    setKanban(ligado);
+    try { localStorage.setItem(CHAVE_KANBAN, ligado ? '1' : '0'); } catch { /* sem armazenamento: vale até recarregar */ }
+  };
+  const abas: Aba[] = [...(kanban ? ['quadro' as const] : COLUNAS.map((c) => c.id)), 'demandas', 'historico'];
+  const abaAtiva: Aba = kanban && vista !== 'demandas' && vista !== 'historico' ? 'quadro' : vista;
+  const abrirAba = (aba: Aba) => setVista(aba === 'quadro' ? 'a_fazer' : aba);
   const painel = useRef<HTMLElement>(null);
   // Troca de pasta: o conteúdo sobe de leve, como a folha puxada da pasta. Anima sem remontar, para não perder os filtros.
   useEffect(() => {
@@ -117,7 +116,7 @@ export function App() {
     for (const el of painel.current?.children ?? []) {
       el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
     }
-  }, [vista]);
+  }, [vista, kanban]);
   const [aberta, setAberta] = useState<string | null>(null);
   const [janela, setJanela] = useState<'escolher' | 'nova' | 'rapida' | 'config' | 'captura' | 'versao' | 'caderno' | null>(null);
   // aba que as Configurações abrem: a dica do dia abre em Dicas
@@ -328,12 +327,12 @@ export function App() {
   const sobreposto = Boolean(tarefaAberta || janela);
   // Abas no padrão do teclado: setas, Home e End trocam de pasta; Tab sai das abas.
   function teclaAbas(e: KeyboardEvent<HTMLDivElement>) {
-    const i = ABAS.indexOf(vista);
-    const j = ({ ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ABAS.length - 1 } as Record<string, number>)[e.key];
+    const i = abas.indexOf(abaAtiva);
+    const j = ({ ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 } as Record<string, number>)[e.key];
     if (j === undefined) return;
     e.preventDefault();
-    const proxima = ABAS[(j + ABAS.length) % ABAS.length];
-    setVista(proxima);
+    const proxima = abas[(j + abas.length) % abas.length];
+    abrirAba(proxima);
     document.getElementById(`aba-${proxima}`)?.focus();
   }
   // Cada coluna é uma pasta. A tarefa só muda de pasta pelo fluxo: Iniciar e Concluir (e Voltar ao quadro, no Histórico).
@@ -392,7 +391,11 @@ export function App() {
         </div>
       </header>
         <div className="pastas" role="tablist" aria-label="Seções" onKeyDown={teclaAbas}>
-          {COLUNAS.map((c) => pastaColuna(c.id, c.nome))}
+          {kanban ? (
+            <button id="aba-quadro" type="button" role="tab" aria-selected={abaAtiva === 'quadro'} aria-controls="painel" tabIndex={abaAtiva === 'quadro' ? 0 : -1} className={`pasta ${abaAtiva === 'quadro' ? 'ativa' : ''}`} onClick={() => abrirAba('quadro')}>
+              <Icone nome="kanban" /><span>Quadro</span>
+            </button>
+          ) : COLUNAS.map((c) => pastaColuna(c.id, c.nome))}
           <button id="aba-demandas" type="button" role="tab" aria-selected={vista === 'demandas'} aria-controls="painel" tabIndex={vista === 'demandas' ? 0 : -1} className={`pasta direita pasta-demandas ${vista === 'demandas' ? 'ativa' : ''}`} onClick={() => setVista('demandas')}>
             <Icone nome="raio" /><span>Não planejadas</span><Contagem n={demandasAbertas} />
           </button>
@@ -402,11 +405,11 @@ export function App() {
         </div>
       </div></div>
       <main className="pagina" inert={sobreposto}>
-        <section ref={painel} id="painel" className="cartao-principal" role="tabpanel" aria-labelledby={`aba-${vista}`}>
+        <section ref={painel} id="painel" className="cartao-principal" role="tabpanel" aria-labelledby={`aba-${abaAtiva}`}>
           {vista === 'demandas' ? <Demandas demandas={estado.demandas} hoje={hoje} acoes={acoes} onCapturar={() => setJanela('captura')} />
             : vista === 'historico'
             ? <Historico tarefas={estado.tarefas} demandas={estado.demandas} hoje={hoje} acoes={acoes} onAbrir={setAberta} onAviso={avisar} />
-            : <Quadro coluna={vista} tarefas={estado.tarefas} config={estado.config} hoje={hoje} acoes={acoes} onAbrir={setAberta} onConfig={() => abrirConfig()} onNova={() => setJanela('escolher')} />}
+            : <Quadro coluna={vista} kanban={kanban} onKanban={trocarKanban} tarefas={estado.tarefas} config={estado.config} hoje={hoje} acoes={acoes} onAbrir={setAberta} onConfig={() => abrirConfig()} onNova={() => setJanela('escolher')} />}
         </section>
       </main>
 
