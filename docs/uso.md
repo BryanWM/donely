@@ -65,11 +65,11 @@ O card segue a ordem do trabalho:
 2. **Referências:** imagens, PDFs e documentos que orientam o trabalho. Arraste, cole (`Ctrl+V`) ou clique para adicionar.
 3. **Material produzido:** os arquivos do resultado.
 
-Na coluna da direita ficam cliente, tipo, prioridade e prazo, no topo; o **checklist** no meio, centralizado na altura do card; e, embaixo, o histórico de eventos e o botão de excluir, que pede um segundo clique. O card Rápido segue o mesmo desenho, com o título e a descrição à esquerda.
+Na coluna da direita ficam cliente, tipo, prioridade e prazo, no topo; o **checklist** no meio, centralizado na altura do card; e, embaixo, o histórico de eventos e o botão de excluir, que pede um segundo clique. O card Rápido segue o mesmo desenho, mas com o checklist à esquerda, abaixo do título e da descrição, para o texto dos itens aparecer inteiro.
 
 **Checklist:** digite um item e aperte `Enter`. Para vários de uma vez, cole uma lista no campo: cada linha vira um item, e linhas vazias são ignoradas.
 
-**Excluir:** o botão fica dentro do card, no rodapé da coluna da direita, tanto no Projeto quanto no Rápido. Pede um segundo clique.
+**Excluir:** o botão vermelho fica dentro do card: no pé da coluna da direita, no Projeto, e à esquerda do rodapé, no Rápido. Pede um segundo clique.
 
 O card é editável em A fazer e em Fazendo. Em Concluído ele mostra os dados sem deixar mudar.
 
@@ -79,7 +79,7 @@ Abre com só cinco campos: **Título**, **Descrição**, **Tipo**, **Prazo** e *
 
 - **Prioridade:** "Sem prioridade" é o padrão, e nesse caso o card não mostra nada. Alta e Urgente aparecem no card.
 - **Checklist:** adicione itens com `Enter`, edite o texto clicando no item, marque e desmarque, e remova com o `×`.
-- **Ações:** no rodapé do detalhe, **Fechar** (sai sem mudar a etapa) e, conforme a etapa, **Iniciar** ou **Voltar para A fazer**. Concluir é só pelo botão do card fechado, na lista ou no Kanban. A exclusão é pela lixeira da lista.
+- **Ações:** no rodapé do detalhe, **Fechar** (sai sem mudar a etapa) e, conforme a etapa, **Iniciar** ou **Voltar para A fazer**. Concluir é só pelo botão do card fechado, na lista ou no Kanban. À esquerda do rodapé fica **Excluir card**.
 - Em Concluído, o card fica só de leitura, como no Projeto.
 
 ## Caderno
