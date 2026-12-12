@@ -1,36 +1,44 @@
 #!/usr/bin/env bash
-# Cria o atalho DONELY na área de trabalho do Windows (rodando no WSL). Rode uma vez:
+# Cria o atalho DONELY na área de trabalho: a do Linux ou, no WSL, a do Windows. Rode uma vez:
 #   bash scripts/criar-atalho.sh
 # O atalho executa scripts/iniciar.sh, que sobe o app e abre o navegador.
+# No Windows sem WSL, o equivalente é scripts/criar-atalho.ps1.
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-command -v powershell.exe >/dev/null || { echo "Este script é para o WSL: não achei o powershell.exe do Windows."; exit 1; }
 chmod +x "$RAIZ/scripts/iniciar.sh"
 
+if [ -z "${WSL_DISTRO_NAME:-}" ]; then
+  DESKTOP="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
+  mkdir -p "$DESKTOP"
+  ATALHO="$DESKTOP/DONELY.desktop"
+  # o ícone abre sem o PATH do terminal: leva junto a pasta do Node que está em uso
+  NODE_DIR="$(node -p 'path.dirname(process.execPath)')"
+  # regras de escape do campo Exec (aspas, cifrão e crase com barra dupla; % dobrado)
+  exec_arg() { printf '"%s"' "$(printf '%s' "$1" | sed -e 's/["$`]/\\\\&/g' -e 's/%/%%/g')"; }
+  cat > "$ATALHO" <<DESKTOP_FILE
+[Desktop Entry]
+Type=Application
+Name=DONELY
+Comment=Abrir o DONELY
+Exec=bash $(exec_arg "$RAIZ/scripts/iniciar.sh") $(exec_arg "$NODE_DIR")
+Icon=$RAIZ/brand/png/donely-icone-512.png
+Terminal=false
+DESKTOP_FILE
+  chmod +x "$ATALHO"
+  # GNOME: sem isto, o primeiro clique pede "Permitir iniciar"
+  gio set "$ATALHO" metadata::trusted true 2>/dev/null || true
+  echo "Atalho criado: $ATALHO"
+  exit 0
+fi
+
+command -v powershell.exe >/dev/null || { echo "Não achei o powershell.exe do Windows." >&2; exit 1; }
 ps() { powershell.exe -NoProfile -Command "$1" | tr -d '\r'; }
 DESKTOP="$(ps "[Environment]::GetFolderPath('Desktop')")"
 PASTA_WIN="$(ps '$env:LOCALAPPDATA')\\DONELY"
 PASTA="$(wslpath -u "$PASTA_WIN")"
 mkdir -p "$PASTA"
-
-# Ícone do Windows (.ico) a partir dos PNGs da marca: o .ico guarda os PNGs como estão, um por tamanho.
-export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-node - "$RAIZ/brand/png" "$PASTA/donely.ico" <<'JS'
-const fs = require('fs'), [pasta, destino] = process.argv.slice(2);
-const pngs = [16, 32, 64, 192].map((t) => fs.readFileSync(`${pasta}/donely-icone-${t}.png`));
-const cab = Buffer.alloc(6 + 16 * pngs.length);
-cab.writeUInt16LE(1, 2); cab.writeUInt16LE(pngs.length, 4);
-let pos = cab.length;
-pngs.forEach((png, i) => {
-  const w = png.readUInt32BE(16), h = png.readUInt32BE(20), e = 6 + 16 * i;
-  cab[e] = w >= 256 ? 0 : w; cab[e + 1] = h >= 256 ? 0 : h;
-  cab.writeUInt16LE(1, e + 4); cab.writeUInt16LE(32, e + 6);
-  cab.writeUInt32LE(png.length, e + 8); cab.writeUInt32LE(pos, e + 12);
-  pos += png.length;
-});
-fs.writeFileSync(destino, Buffer.concat([cab, ...pngs]));
-JS
+cp "$RAIZ/brand/png/donely-icone.ico" "$PASTA/donely.ico"
 
 # O atalho chama o wsl.exe, que roda o iniciar.sh nesta distro; a janela de logs abre minimizada.
 ps "\$s = (New-Object -ComObject WScript.Shell).CreateShortcut('$DESKTOP\\DONELY.lnk');

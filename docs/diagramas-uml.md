@@ -57,7 +57,7 @@ flowchart LR
   P --- UC12
   P --- UC13
   S --- UC14(("Verificar nova versão"))
-  S --- UC15(("Criar atalho e desligar (WSL)"))
+  S --- UC15(("Criar atalho e desligar"))
 ```
 
 Pontos de leitura:

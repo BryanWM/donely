@@ -1,7 +1,7 @@
 import type { Anotacao, InfoVersao, Pessoa, Rascunho } from '../shared/dominio';
 import type { Cliente, Config, Demanda, Modelo, PapelAnexo, Prioridade, PrioridadeDemanda, Status, Tarefa } from '../shared/dominio';
 
-export interface Estado { tarefas: Tarefa[]; demandas: Demanda[]; config: Config; clientes: Cliente[]; /** Aberto pelo atalho: mostra o botão Desligar. */ desligavel: boolean; /** No WSL: as Configurações oferecem criar o atalho na área de trabalho. */ atalho: boolean }
+export interface Estado { tarefas: Tarefa[]; demandas: Demanda[]; config: Config; clientes: Cliente[]; /** Aberto pelo atalho: mostra o botão Desligar. */ desligavel: boolean; /** No Windows e no Linux: as Configurações oferecem criar o atalho na área de trabalho. */ atalho: boolean }
 export interface NovaDemanda { descricao: string; origem?: string; prioridade?: PrioridadeDemanda }
 export interface NovaTarefa {
   modelo?: Modelo;

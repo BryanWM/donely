@@ -28,7 +28,7 @@ Abra **http://localhost:3333**. Para parar, aperte `Ctrl+C` no terminal.
 
 O Node avisa ao iniciar que o SQLite embutido é experimental. É esperado e não afeta o uso.
 
-**Atalho na área de trabalho (Windows com WSL):** com o app aberto, vá em **Configurações › Atalho › Criar atalho** (ou rode `bash scripts/criar-atalho.sh`). O atalho DONELY, com o ícone da marca, sobe o app e abre o navegador. Aberto por ele, o app ganha o botão **Desligar** no topo. Detalhes no [guia de uso](docs/uso.md#atalho-na-área-de-trabalho).
+**Atalho na área de trabalho (Windows e Linux):** com o app aberto, vá em **Configurações › Atalho › Criar atalho**. O atalho DONELY, com o ícone da marca, sobe o app e abre o navegador. Aberto por ele, o app ganha o botão **Desligar** no topo. Detalhes no [guia de uso](docs/uso.md#atalho-na-área-de-trabalho).
 
 ## Seus dados e backup
 
@@ -53,7 +53,7 @@ Tudo fica na sua máquina, na pasta `app/dados/`, sem nuvem e sem conta. Faça b
 app/                  o quadro (Node + Hono + React + SQLite)
 brand/                logos, ícones, tokens de cor (brand/tokens/cores.css), especificação (BRAND.md) e o logo do Donko
 docs/                 documentação do projeto
-scripts/              atalho da área de trabalho (iniciar.sh, criar-atalho.sh) e geradores da marca e da paleta
+scripts/              atalho da área de trabalho (iniciar e criar-atalho, em .sh e .ps1) e geradores da marca e da paleta
 DESIGN.md             sistema de design
 ```
 

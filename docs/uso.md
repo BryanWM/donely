@@ -120,7 +120,7 @@ A janela tem um painel à esquerda com as seções. Cada seção mostra à direi
 - **Aparência:** tema claro, escuro ou automático (segue o sistema).
 - **Clientes:** a lista de clientes que aparece no Novo card (Projeto) e no filtro da lista. O cliente é opcional: uma tarefa pode não ter nenhum. Também dá para criar um cliente novo direto na Nova tarefa ou no card.
 - **Tipos de tarefa:** a lista de tipos de entrega (Post, Carrossel, Vídeo…), que você pode editar.
-- **Atalho:** aparece só no Windows com WSL. Veja [Atalho na área de trabalho](#atalho-na-área-de-trabalho).
+- **Atalho:** cria o ícone do DONELY na área de trabalho, no Windows e no Linux. Veja [Atalho na área de trabalho](#atalho-na-área-de-trabalho).
 - **Dicas de IA:** os três prompts para organizar ideias, conversas e tarefas com uma IA gratuita, com o jeito de pedir em cada chat. A seção também tem a opção **Mostrar ou Não mostrar** a dica do dia. Os prompts completos estão em [prompt-ia.md](prompt-ia.md).
 
 As sugestões de **Quem pediu** não ficam nas configurações: na Captura rápida, cada sugestão tem um `×` que a tira da lista. Isso não muda os pedidos já registrados, e quando você usa esse nome de novo, ele volta às sugestões.
@@ -182,23 +182,29 @@ cp -r app/dados "/mnt/c/Users/SEU-USUÁRIO/Documents/backup-donely-$(date +%F)"
 
 ## Atalho na área de trabalho
 
-No Windows com WSL, crie o atalho uma vez. O jeito mais fácil é pelo próprio app: abra **Configurações**, escolha a seção **Atalho** no painel da esquerda e clique em **Criar atalho**. A seção só aparece quando o DONELY roda no WSL.
+Funciona no Windows (com ou sem WSL) e no Linux. Crie o atalho uma vez, pelo próprio app: abra **Configurações**, escolha a seção **Atalho** no painel da esquerda e clique em **Criar atalho**.
 
 Pelo terminal, o mesmo atalho sai com:
 
 ```bash
+# Linux e WSL
 bash scripts/criar-atalho.sh
+
+# Windows sem WSL
+powershell -ExecutionPolicy Bypass -File scripts\criar-atalho.ps1
 ```
 
-Se você mudar a pasta do projeto de lugar, crie o atalho de novo.
+Se você mudar a pasta do projeto de lugar ou reinstalar o Node, crie o atalho de novo.
 
 Aparece **DONELY** na área de trabalho, com o ícone da marca. Ao clicar, ele:
 
 1. instala as dependências, só na primeira vez;
-2. sobe o app (`npm run dev`), numa janela de logs que abre minimizada;
-3. abre o navegador em `http://localhost:5173`. Se o app já estiver aberto, só abre o navegador.
+2. sobe o app: `npm run dev` no Linux e no WSL, `npm start` no Windows sem WSL. No Windows, os logs ficam numa janela minimizada; no Linux não há janela;
+3. abre o navegador em `http://localhost:5173` (no Windows sem WSL, `http://localhost:3333`). Se o app já estiver aberto, só abre o navegador.
 
-Aberto pelo atalho, o topo ganha o botão **Desligar** (ícone de energia), ao lado de Configurações. Ele pede um segundo clique e encerra tudo: servidor, interface e a janela de logs. Fechar a janela de logs também desliga o app. Quem sobe o app pelo terminal não vê o botão e para com `Ctrl+C`.
+No Linux, o ícone depende de o ambiente mostrar ícones na área de trabalho. O Ubuntu mostra; o GNOME puro (Fedora, por exemplo) precisa de uma extensão.
+
+Aberto pelo atalho, o topo ganha o botão **Desligar** (ícone de energia), ao lado de Configurações. Ele pede um segundo clique e encerra tudo: servidor, interface e, no Windows, a janela de logs. Fechar a janela de logs também desliga o app. Quem sobe o app pelo terminal não vê o botão e para com `Ctrl+C`.
 
 ## Usando no WSL
 
