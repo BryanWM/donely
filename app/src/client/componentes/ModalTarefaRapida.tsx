@@ -39,10 +39,9 @@ export function ModalTarefaRapida({ tarefa: t, config, hoje, acoes, onFechar }: 
     <Modal grande titulo="Card rápido" onFechar={onFechar} rodape={
       <>
         {t.status === 'a_fazer' && <button type="button" className="btn principal pequeno" onClick={() => acoes.mover(t.id, 'fazendo')}><Icone nome="play" tamanho={14} />Iniciar</button>}
-        {t.status === 'fazendo' && <>
-          <button type="button" className="btn principal pequeno" onClick={() => acoes.mover(t.id, 'concluido')}><Icone nome="check" tamanho={14} />Concluir</button>
-          <button type="button" className="btn texto pequeno" onClick={() => acoes.mover(t.id, 'a_fazer')}>Voltar para A fazer</button>
-        </>}
+        {t.status === 'fazendo' && <button type="button" className="btn texto pequeno" onClick={() => acoes.mover(t.id, 'a_fazer')}>Voltar para A fazer</button>}
+        {/* concluir só pelo botão do card fechado: aqui, sair não finaliza a tarefa */}
+        <button type="button" className="btn pequeno" onClick={onFechar}>Fechar</button>
       </>
     }>
       <div className="card">
