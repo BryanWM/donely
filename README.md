@@ -2,6 +2,8 @@
 
 Quadro pessoal de tarefas que roda na sua máquina. Você organiza o trabalho em pastas (A fazer, Fazendo, Concluído), registra os pedidos que chegam fora do plano e guarda tudo o que foi feito num Histórico pronto para virar relatório.
 
+<img width="1672" height="941" alt="Painel Kanban de Tarefas em Verde-claro" src="https://github.com/user-attachments/assets/ebb4fa41-8750-4a7f-9230-9fb438268af8" />
+
 Não precisa de conta em serviço nenhum. Os dados ficam num arquivo na sua máquina, e o servidor só aceita conexões dela mesma.
 
 ## O que ele faz
