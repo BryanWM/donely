@@ -79,7 +79,7 @@ Abre com só cinco campos: **Título**, **Descrição**, **Tipo**, **Prazo** e *
 
 - **Prioridade:** "Sem prioridade" é o padrão, e nesse caso o card não mostra nada. Alta e Urgente aparecem no card.
 - **Checklist:** adicione itens com `Enter`, edite o texto clicando no item, marque e desmarque, e remova com o `×`.
-- **Ações:** no rodapé do detalhe, **Iniciar**, **Concluir** ou **Voltar para A fazer**, conforme a etapa. A exclusão é pela lixeira da lista.
+- **Ações:** no rodapé do detalhe, **Fechar** (sai sem mudar a etapa) e, conforme a etapa, **Iniciar** ou **Voltar para A fazer**. Concluir é só pelo botão do card fechado, na lista ou no Kanban. A exclusão é pela lixeira da lista.
 - Em Concluído, o card fica só de leitura, como no Projeto.
 
 ## Caderno
