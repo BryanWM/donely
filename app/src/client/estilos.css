@@ -1,6 +1,6 @@
 /* DONELY · linguagem visual do iOS adaptada ao desktop (1366×768 a 1920×1080).
-   Cores da marca: brand/tokens/cores.css (gerado por npm run paleta). */
-@import '../../../brand/tokens/cores.css';
+   Cores da marca: cores.css. */
+@import './cores.css';
 
 :root {
   /* Paleta do app em OKLCH, com matiz fixo por rampa:

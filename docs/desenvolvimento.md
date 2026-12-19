@@ -34,13 +34,6 @@ npm start
 | `npm test` | Roda os testes (Vitest). |
 | `npm run typecheck` | Checa os tipos (TypeScript). |
 
-Na raiz do repositório:
-
-| Comando | O que faz |
-|---|---|
-| `npm run marca` | Gera os SVG e PNG da marca em `brand/`. |
-| `npm run paleta` | Gera `brand/tokens/cores.css` a partir da paleta. Não edite esse arquivo à mão. |
-
 ## Configuração
 
 Tudo é opcional. Copie `app/.env.example` para `app/.env`:

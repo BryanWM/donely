@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import logo from '../../../brand/donely-icone.svg';
+import logo from './logo.svg';
 import { COLUNAS, diaLocal, estaArquivada, formatarDuracao, inicioDaSemana, NOME_STATUS, situacaoPrazo, tempoDemanda, type Demanda, type InfoVersao, type Status, type Tarefa } from '../shared/dominio';
 import type { Acoes } from './acoes';
 import { api, type Estado } from './api';

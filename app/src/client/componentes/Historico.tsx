@@ -4,7 +4,7 @@ import {
   type Demanda, type Periodo, type Tarefa, type TipoPeriodo,
 } from '../../shared/dominio';
 import type { Acoes } from '../acoes';
-import logo from '../../../../brand/donely-icone.svg';
+import logo from '../logo.svg';
 import { Icone } from './Icone';
 import { Modal } from './Modal';
 

@@ -121,7 +121,7 @@ components:
 
 # Sistema de design: DONELY
 
-> Os títulos das seções trazem o termo padrão do formato DESIGN.md entre parênteses, para que ferramentas de design reconheçam cada parte. Os valores do bloco no topo são a fonte da verdade; o texto explica onde e por que usar cada um. Fonte no código: `app/src/client/estilos.css` e `brand/tokens/cores.css`.
+> Os títulos das seções trazem o termo padrão do formato DESIGN.md entre parênteses, para que ferramentas de design reconheçam cada parte. Os valores do bloco no topo são a fonte da verdade; o texto explica onde e por que usar cada um. Fonte no código: `app/src/client/estilos.css` e `app/src/client/cores.css`.
 
 ## Visão geral (Overview)
 

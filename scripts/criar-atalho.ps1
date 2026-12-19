@@ -12,7 +12,7 @@ try {
   $s = (New-Object -ComObject WScript.Shell).CreateShortcut($destino)
   $s.TargetPath = "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe"
   $s.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$raiz\scripts\iniciar.ps1`" `"$nodeDir`""
-  $s.IconLocation = "$raiz\brand\png\donely-icone.ico"
+  $s.IconLocation = "$raiz\app\icones\donely.ico"
   $s.Description = 'Abrir o DONELY'
   $s.WindowStyle = 7 # a janela de logs abre minimizada
   $s.Save()

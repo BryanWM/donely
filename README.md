@@ -53,9 +53,9 @@ Tudo fica na sua máquina, na pasta `app/dados/`, sem nuvem e sem conta. Faça b
 
 ```
 app/                  o quadro (Node + Hono + React + SQLite)
-brand/                logos, ícones, tokens de cor (brand/tokens/cores.css), especificação (BRAND.md) e o logo do Donko
+brand/legado-donko/   a marca original do Donko, de onde o DONELY nasceu
 docs/                 documentação do projeto
-scripts/              atalho da área de trabalho (iniciar e criar-atalho, em .sh e .ps1) e geradores da marca e da paleta
+scripts/              atalho da área de trabalho (iniciar e criar-atalho, em .sh e .ps1)
 DESIGN.md             sistema de design
 ```
 

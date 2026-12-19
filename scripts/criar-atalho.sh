@@ -22,7 +22,7 @@ Type=Application
 Name=DONELY
 Comment=Abrir o DONELY
 Exec=bash $(exec_arg "$RAIZ/scripts/iniciar.sh") $(exec_arg "$NODE_DIR")
-Icon=$RAIZ/brand/png/donely-icone-512.png
+Icon=$RAIZ/app/icones/donely-512.png
 Terminal=false
 DESKTOP_FILE
   chmod +x "$ATALHO"
@@ -38,7 +38,7 @@ DESKTOP="$(ps "[Environment]::GetFolderPath('Desktop')")"
 PASTA_WIN="$(ps '$env:LOCALAPPDATA')\\DONELY"
 PASTA="$(wslpath -u "$PASTA_WIN")"
 mkdir -p "$PASTA"
-cp "$RAIZ/brand/png/donely-icone.ico" "$PASTA/donely.ico"
+cp "$RAIZ/app/icones/donely.ico" "$PASTA/donely.ico"
 
 # O atalho chama o wsl.exe, que roda o iniciar.sh nesta distro; a janela de logs abre minimizada.
 ps "\$s = (New-Object -ComObject WScript.Shell).CreateShortcut('$DESKTOP\\DONELY.lnk');
