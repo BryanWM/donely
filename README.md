@@ -63,6 +63,8 @@ DESIGN.md             sistema de design
 
 O DONELY começou como um fork do **[Donko](https://github.com/HigorLoren/donko)**, o kanban open source criado por **Higor Lorenzon** ([@HigorLoren](https://github.com/HigorLoren)). O app foi reescrito do zero, mas a ideia, a referência de interface e o logo que deu origem à marca DONELY vêm do Donko. Obrigado, Higor.
 
-O Donko é distribuído sob a licença MIT:
+O Donko é distribuído sob a licença MIT, Copyright (c) 2019 Higor Lorenzon. O texto completo está em [brand/legado-donko/LICENSE](brand/legado-donko/LICENSE).
 
-> MIT License · Copyright (c) 2019 Higor Lorenzon
+## Licença
+
+O DONELY é gratuito e de código aberto, sob a [licença MIT](LICENSE). Qualquer pessoa pode usar, copiar, modificar e distribuir, inclusive para fins comerciais, desde que mantenha o aviso de copyright.

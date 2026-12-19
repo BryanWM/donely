@@ -2,6 +2,7 @@
   "name": "donely",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Marca DONELY (fork do Donko): geradores de logo e paleta",
   "scripts": {
     "marca": "node scripts/marca.js",
