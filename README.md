@@ -68,3 +68,5 @@ O Donko é distribuído sob a licença MIT, Copyright (c) 2019 Higor Lorenzon. O
 ## Licença
 
 O DONELY é gratuito e de código aberto, sob a [licença MIT](LICENSE). Qualquer pessoa pode usar, copiar, modificar e distribuir, inclusive para fins comerciais, desde que mantenha o aviso de copyright.
+
+**Nome e logo:** a licença MIT vale para o código. O nome DONELY, o logo e a identidade visual são de Bryan Marques e não estão incluídos nela. Você pode rodar o app como ele é, mas, se publicar uma versão modificada ou um produto derivado, use outro nome e outro logo. O material do Donko em `brand/legado-donko/` segue a licença MIT do projeto original.

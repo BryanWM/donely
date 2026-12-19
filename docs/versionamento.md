@@ -44,4 +44,14 @@ Em dia, a interface não mostra nada. Desatualizado, aparece um alerta âmbar no
 | CMD | `cd /d "<pasta>" && git pull && cd app && npm install` (o `/d` troca de drive junto) |
 | PowerShell | `cd "<pasta>"; git pull; if ($?) { cd app; npm install }` (o PowerShell 5.1 não tem `&&`) |
 
+**Se o `git pull` falhar com "divergent branches" ou "unrelated histories":** o histórico do repositório foi refeito em 19/12/2026. Faça isto uma vez, na pasta do DONELY:
+
+```bash
+git fetch origin
+git reset --hard origin/main
+cd app && npm install
+```
+
+Os seus dados em `app/dados/` não são afetados. Só se perdem alterações que você tenha feito no código.
+
 **Atualizar pela interface:** o botão que atualiza direto pelo app ainda depende de definir o comportamento. Por enquanto, a janela mostra o comando para copiar.
